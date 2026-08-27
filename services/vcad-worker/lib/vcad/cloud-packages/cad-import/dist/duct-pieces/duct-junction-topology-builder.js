@@ -21,6 +21,29 @@ const MAX_REAL_ARMS = 4;
  * limitată de allowedExtension().
  */
 const TEE_INTERIOR_END_MARGIN_MM = 75;
+/*
+ * FIX 3.6.21 - "main" fals la coturi, nu la teuri reale.
+ *
+ * buildInteriorTeeJunctions presupune că orice centerline pe care se
+ * proiectează un endpoint de ramură este axa principală continuă a
+ * unui teu real. Pe planuri reale, un cot rectangular este adesea
+ * desenat cu un segment scurt chiar în colț (muchia de capăt a
+ * fitting-ului, sau o linie de închidere a conturului), a cărui
+ * lungime este comparabilă sau mai mică decât propria lățime.
+ *
+ * Un canal real, continuu, este întotdeauna semnificativ mai lung
+ * decât lat. Un segment "la fel de lat pe cât e de lung" nu este o
+ * axă de canal pe care să agățăm o ramură - este aproape sigur un
+ * artefact de colț/fitting. Fără acest filtru, ORICE cot dintre un
+ * canal real și un asemenea segment de colț este citit greșit ca
+ * teu (RTE/RTR), iar cotul real dispare din output.
+ *
+ * Pragul este intenționat conservator (axa trebuie să fie doar cu
+ * 60% mai lungă decât lată) ca să nu respingem teuri reale cu axă
+ * principală scurtă, dar desenată corect ca un singur canal continuu.
+ */
+const MIN_TEE_MAIN_RUN_FACTOR = 1.6;
+const MIN_TEE_MAIN_LENGTH_MM = 300;
 export class DuctJunctionTopologyBuilder {
     build(centerlines) {
         const bySystem = new Map();
@@ -135,6 +158,21 @@ export class DuctJunctionTopologyBuilder {
          * exista deloc, iar RTE/RTR nu ajungea niciodată în BOM.
          */
         raw.push(...this.buildInteriorTeeJunctions(systemId, centerlines, endpoints, counter));
+        /*
+         * ==========================================================
+         * TEE / RTR: RAMURĂ CARE TRAVERSEAZĂ AXA PRINCIPALĂ ("STRADDLE")
+         * ==========================================================
+         *
+         * O priză / gură de aer este adesea desenată ca un segment scurt
+         * al cărui MIJLOC cade pe axa canalului principal, cu capetele
+         * ieșind simetric de o parte și de alta a ei - nu se apropie și
+         * se oprește înainte de axă, ci o traversează.
+         *
+         * Fără această etapă, o asemenea ramură nu produce NICIO
+         * joncțiune: canalul principal rămâne "neîntrerupt" în output
+         * (piesă dreaptă / canal), deși pe plan există clar o ramificație.
+         */
+        raw.push(...this.buildStraddleTeeJunctions(systemId, centerlines, counter));
         return this.clusterJunctions(systemId, raw);
     }
     buildInteriorTeeJunctions(systemId, centerlines, endpoints, startIndex) {
@@ -144,6 +182,11 @@ export class DuctJunctionTopologyBuilder {
             for (const main of centerlines) {
                 if (main.id ===
                     endpoint.centerline.id) {
+                    continue;
+                }
+                const mainLengthMm = this.distance(main.start, main.end);
+                const minMainLengthMm = Math.max(MIN_TEE_MAIN_LENGTH_MM, main.widthMm * MIN_TEE_MAIN_RUN_FACTOR);
+                if (mainLengthMm < minMainLengthMm) {
                     continue;
                 }
                 const projection = this.projectPointToSegment(endpoint.point, main.start, main.end);
@@ -245,6 +288,123 @@ export class DuctJunctionTopologyBuilder {
                             200
                             ? 0.92
                             : 0.86).toFixed(3)),
+                });
+            }
+        }
+        return this.deduplicateJunctionPositions(result);
+    }
+    buildStraddleTeeJunctions(systemId, centerlines, startIndex) {
+        const result = [];
+        let counter = startIndex;
+        const STRADDLE_MID_TOLERANCE_MM = 60;
+        const STRADDLE_ARM_FRACTION_MIN = 0.12;
+        const STRADDLE_ARM_FRACTION_MAX = 0.88;
+        for (const branch of centerlines) {
+            const branchLengthMm = this.distance(branch.start, branch.end);
+            if (branchLengthMm <
+                0.001) {
+                continue;
+            }
+            const mid = this.averagePoint(branch.start, branch.end);
+            for (const main of centerlines) {
+                if (main.id ===
+                    branch.id) {
+                    continue;
+                }
+                const mainLengthMm = this.distance(main.start, main.end);
+                const minMainLengthMm = Math.max(MIN_TEE_MAIN_LENGTH_MM, main.widthMm * MIN_TEE_MAIN_RUN_FACTOR);
+                if (mainLengthMm < minMainLengthMm) {
+                    continue;
+                }
+                const projection = this.projectPointToSegment(mid, main.start, main.end);
+                if (!projection || projection.distanceMm > STRADDLE_MID_TOLERANCE_MM) {
+                    continue;
+                }
+                /*
+                 * La fel ca la teul clasic: joncțiunea trebuie să cadă
+                 * în interiorul real al canalului principal, nu lângă
+                 * unul dintre capetele lui.
+                 */
+                const distanceToStart = this.distance(projection.point, main.start);
+                const distanceToEnd = this.distance(projection.point, main.end);
+                if (distanceToStart <= TEE_INTERIOR_END_MARGIN_MM ||
+                    distanceToEnd <= TEE_INTERIOR_END_MARGIN_MM) {
+                    continue;
+                }
+                /*
+                 * Punctul de traversare trebuie să cadă STRICT în
+                 * interiorul ramurii (nu lângă unul din capetele ei) -
+                 * altfel nu este o traversare reală a axei principale,
+                 * ci o simplă apropiere, deja acoperită de detectorul
+                 * endpoint -> interior de mai sus.
+                 */
+                const branchProjection = this.projectPointToSegment(projection.point, branch.start, branch.end);
+                if (!branchProjection ||
+                    branchProjection.fraction < STRADDLE_ARM_FRACTION_MIN ||
+                    branchProjection.fraction > STRADDLE_ARM_FRACTION_MAX) {
+                    continue;
+                }
+                const mainAxis = this.unitDirection(main.start, main.end);
+                const branchAxis = this.unitDirection(branch.start, branch.end);
+                if (!mainAxis || !branchAxis) {
+                    continue;
+                }
+                const branchMainAngle = this.angleBetweenDirections(this.directionDeg(branchAxis), this.directionDeg(mainAxis));
+                if (Math.abs(90 - branchMainAngle) > 15) {
+                    continue;
+                }
+                const startDistance = this.distance(branch.start, projection.point);
+                const endDistance = this.distance(branch.end, projection.point);
+                const farEndpoint = startDistance >= endDistance ? "start" : "end";
+                const farPoint = farEndpoint === "start" ? branch.start : branch.end;
+                const outwardDirection = this.unitDirection(projection.point, farPoint);
+                if (!outwardDirection) {
+                    continue;
+                }
+                const towardStart = this.unitDirection(main.start, projection.point);
+                const towardEnd = this.unitDirection(main.end, projection.point);
+                if (!towardStart || !towardEnd) {
+                    continue;
+                }
+                const arms = [
+                    {
+                        centerlineId: main.id,
+                        widthMm: main.widthMm,
+                        directionDeg: this.directionDeg(towardStart),
+                        endpoint: "start",
+                        endpointPosition: projection.point,
+                        extensionMm: 0,
+                    },
+                    {
+                        centerlineId: main.id,
+                        widthMm: main.widthMm,
+                        directionDeg: this.directionDeg(towardEnd),
+                        endpoint: "end",
+                        endpointPosition: projection.point,
+                        extensionMm: 0,
+                    },
+                    {
+                        centerlineId: branch.id,
+                        widthMm: branch.widthMm,
+                        directionDeg: this.directionDeg(outwardDirection),
+                        endpoint: farEndpoint,
+                        endpointPosition: farPoint,
+                        extensionMm: Math.max(startDistance, endDistance),
+                    },
+                ];
+                result.push({
+                    id: `JUNC:${systemId}:TEE-STRADDLE:${counter++}`,
+                    systemId,
+                    position: projection.point,
+                    arms,
+                    anglesDeg: this.allAngles(arms.map((arm) => arm.directionDeg)),
+                    confidence: Number(Math.min(0.94, projection.distanceMm <=
+                        20
+                        ? 0.94
+                        : projection.distanceMm <=
+                            40
+                            ? 0.88
+                            : 0.8).toFixed(3)),
                 });
             }
         }
@@ -631,4 +791,3 @@ export class DuctJunctionTopologyBuilder {
                 bx);
     }
 }
-//# sourceMappingURL=duct-junction-topology-builder.js.map
