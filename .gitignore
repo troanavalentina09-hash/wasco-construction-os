@@ -10,3 +10,6 @@ dist/
 
 !services/vcad-worker/lib/vcad/cloud-packages/cad-import/dist/
 !services/vcad-worker/lib/vcad/cloud-packages/cad-import/dist/**
+
+!services/vcad-worker/lib/vcad/cloud-packages/
+!services/vcad-worker/lib/vcad/cloud-packages/**
