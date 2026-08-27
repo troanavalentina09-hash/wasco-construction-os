@@ -23,6 +23,7 @@ COPY services/vcad-worker/lib ./services/vcad-worker/lib
 WORKDIR /app/services/vcad-worker
 RUN npm install --omit=dev --no-audit --no-fund
 COPY services/vcad-worker/worker.mjs ./worker.mjs
+COPY services/vcad-worker/tests ./tests
 RUN /opt/libredwg/bin/dwgread --version && npm run check
 ENV NODE_ENV=production
 ENV VCAD_PREVIEW_ENTITY_LIMIT=60000
