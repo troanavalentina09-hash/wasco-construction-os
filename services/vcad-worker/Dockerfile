@@ -8,7 +8,7 @@ RUN curl -fL "https://github.com/LibreDWG/libredwg/releases/download/${LIBREDWG_
     && tar -xJf libredwg.tar.xz \
     && cd "libredwg-${LIBREDWG_VERSION}" \
     && ./configure --prefix=/opt/libredwg --enable-release --disable-bindings --disable-docs \
-    && make -j2 \
+    && make -j1 \
     && make install
 
 FROM node:24-bookworm-slim
