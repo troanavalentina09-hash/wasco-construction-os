@@ -5,6 +5,7 @@ import { Brain, Check, CloudUpload, Download, Eye, FileSearch, RefreshCw, X, Zoo
 import VcadInteractivePlan from "@/components/vcad/vcad-interactive-plan";
 import type { CadControlCorrection, CadEntityFeedbackDraft } from "@/components/vcad/vcad-cad-canvas";
 import { uploadVcadArtifactResumable, type VcadUploadTicket } from "@/lib/vcad/resumable-upload";
+import { createClient as createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Project = { id: string; name: string; code?: string | null; status?: string | null };
 type Job = {
@@ -234,12 +235,17 @@ export default function VcadCloudWorkspace({ projects }: { projects: Project[] }
       });
       const upload = await init.json();
       if (!init.ok) throw new Error(upload.error || `Uploadul pentru ${artifactName} nu a putut fi inițializat.`);
-      const ticket = upload as VcadUploadTicket;
+            const ticket = upload as VcadUploadTicket;
+      const supabaseBrowser = createSupabaseBrowserClient();
+      const { data: sessionData } = await supabaseBrowser.auth.getSession();
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) throw new Error("Sesiunea a expirat - reautentifica-te si incearca din nou.");
       await uploadVcadArtifactResumable({
         ticket,
         file: artifact,
         fileName: artifactName,
         contentType,
+        accessToken,
         onProgress: (percent) => setUploadProgress(percent),
       });
       return ticket;
