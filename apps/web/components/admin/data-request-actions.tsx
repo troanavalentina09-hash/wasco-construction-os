@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+export default function DataRequestActions({ requestId, status }: { requestId: string; status: string }) { const router=useRouter(); const[busy,setBusy]=useState(false); async function setStatus(next:string){setBusy(true);const r=await fetch("/api/admin/data-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId,status:next})});setBusy(false);if(r.ok)router.refresh();else alert((await r.json().catch(()=>({}))).error??"Eroare");} return <div className="flex gap-1">{status!=="completed"&&<button disabled={busy} onClick={()=>setStatus("completed")} className="h-8 rounded-lg bg-emerald-600 px-2 text-xs font-bold text-white">Rezolvat</button>}{status!=="rejected"&&<button disabled={busy} onClick={()=>setStatus("rejected")} className="h-8 rounded-lg border border-red-200 px-2 text-xs font-bold text-red-700">Respinge</button>}</div> }

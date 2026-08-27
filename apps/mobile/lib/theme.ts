@@ -1,0 +1,15 @@
+export const colors = {
+  ink: "#07111f",
+  ink2: "#0f1f33",
+  cyan: "#22d3ee",
+  cyanDark: "#0e7490",
+  bg: "#f1f5f9",
+  card: "#ffffff",
+  text: "#0f172a",
+  muted: "#64748b",
+  border: "#e2e8f0",
+  red: "#b91c1c",
+  amber: "#b45309",
+  green: "#047857",
+  violet: "#6d28d9",
+};

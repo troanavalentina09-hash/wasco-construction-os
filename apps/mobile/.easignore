@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+
+# The mobile .env contains EXPO_PUBLIC values used by the client bundle.
+# It must be present in EAS preview/production builds so WASCO can connect to Supabase.
+!.env

@@ -1,0 +1,39 @@
+{
+  "name": "@wasco/web",
+  "version": "3.6.20",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm test && npm run smoke",
+    "test": "node --experimental-strip-types tests/finance.test.ts && node --experimental-strip-types tests/billing.test.ts && node tests/auto-tasks.test.mjs && node --experimental-strip-types tests/scheduling.test.mjs && node tests/commercial-v1-smoke.mjs && node tests/technical-truth-smoke.mjs && node --experimental-strip-types tests/technical-zip.test.mjs && node tests/construction-intelligence-v3-smoke.mjs && node --experimental-strip-types tests/construction-intelligence-engines.test.mjs && node --experimental-strip-types tests/vcad-learning.test.ts",
+    "smoke": "node tests/project-smoke.mjs && node tests/mobile-smoke.mjs && node tests/commercial-v1-smoke.mjs && node tests/technical-truth-smoke.mjs && node --experimental-strip-types tests/technical-zip.test.mjs && node tests/construction-intelligence-v3-smoke.mjs && node --experimental-strip-types tests/construction-intelligence-engines.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.111.0",
+    "lucide-react": "^1.28.0",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-dropzone": "^20.0.0",
+    "uuid": "^14.0.1",
+    "@wasco/vcad-learning": "workspace:*",
+    "tus-js-client": "4.3.1",
+    "@cadview/core": "0.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.13.1"
+}

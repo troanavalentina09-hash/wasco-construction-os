@@ -1,0 +1,1 @@
+{"version":3,"file":"rectangle-analyzer.d.ts","sourceRoot":"","sources":["../../src/component-extraction/rectangle-analyzer.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,iBAAiB,EAClB,MAAM,yBAAyB,CAAC;AAEjC,OAAO,KAAK,EACV,gBAAgB,EACjB,MAAM,wBAAwB,CAAC;AAEhC,qBAAa,iBAAiB;IAC5B,OAAO,CACL,QAAQ,EAAE,iBAAiB,GAC1B,gBAAgB;CA+EpB"}

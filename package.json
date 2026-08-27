@@ -1,0 +1,18 @@
+{
+  "name": "wasco-construction-os",
+  "version": "3.6.20",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev:web": "pnpm --filter @wasco/web dev",
+    "dev:mobile": "pnpm --filter @wasco/mobile start",
+    "build:web": "pnpm --filter @wasco/web build",
+    "typecheck:web": "pnpm --filter @wasco/web typecheck",
+    "typecheck:mobile": "pnpm --filter @wasco/mobile typecheck",
+    "check:worker": "pnpm --filter @wasco/vcad-worker check",
+    "test:web": "pnpm --filter @wasco/web test",
+    "check": "pnpm run check:worker && pnpm run check:vcad-cloud && pnpm run check:vcad-control-center && pnpm run typecheck:web && pnpm run typecheck:mobile",
+    "check:vcad-cloud": "node scripts/verify-vcad-cloud-first.mjs",
+    "check:vcad-control-center": "node scripts/verify-vcad-control-center.mjs"
+  }
+}

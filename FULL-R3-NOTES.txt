@@ -1,0 +1,16 @@
+WASCO Construction OS 3.6.20 FULL R3
+Worker: 2.5.20
+
+R3 fixes distribution omissions from FULL/FULL-R2. Restored:
+- apps/web/components/mobile/field-photo-capture.tsx
+- apps/web/components/mobile/attendance-button.tsx
+- apps/web/components/mobile/mobile-site-report-form.tsx
+- apps/web/components/mobile/qr-asset-scanner.tsx
+- apps/web/components/mobile/mobile-task-list.tsx
+- apps/web/lib/vcad/resumable-upload.ts
+
+Also includes the previously restored worker tests fix7-fix25,
+cloud-viewer-artifact runtime support, and verify-vcad-cloud-first script.
+
+Secrets are intentionally not bundled. Put the Next.js environment file at:
+apps/web/.env.local

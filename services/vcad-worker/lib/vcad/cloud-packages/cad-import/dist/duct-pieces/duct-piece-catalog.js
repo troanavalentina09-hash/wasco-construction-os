@@ -1,0 +1,105 @@
+export const DUCT_PIECE_CATALOG = {
+    "straight-duct": {
+        type: "straight-duct",
+        code: "RD",
+        label: "Canal drept",
+        unit: "m",
+    },
+    "reduction": {
+        type: "reduction",
+        code: "RR",
+        label: "Reducție",
+        unit: "buc",
+    },
+    "lateral-branch": {
+        type: "lateral-branch",
+        code: "RRL",
+        label: "Ramificație laterală",
+        unit: "buc",
+    },
+    "bilateral-branch": {
+        type: "bilateral-branch",
+        code: "RRB",
+        label: "Ramificație bilaterală",
+        unit: "buc",
+    },
+    "rectangular-elbow": {
+        type: "rectangular-elbow",
+        code: "RC",
+        label: "Cot rectangular",
+        unit: "buc",
+    },
+    "tee": {
+        type: "tee",
+        code: "RTE",
+        label: "Teu",
+        unit: "buc",
+    },
+    "reduced-tee": {
+        type: "reduced-tee",
+        code: "RTR",
+        label: "Teu redus rectangular",
+        unit: "buc",
+    },
+    "pants-branch": {
+        type: "pants-branch",
+        code: "RP",
+        label: "Ramificație pantalon",
+        unit: "buc",
+    },
+    "eccentric-transition": {
+        type: "eccentric-transition",
+        code: "RSE",
+        label: "Schimbare de secțiune excentrică",
+        unit: "buc",
+    },
+    "square-elbow": {
+        type: "square-elbow",
+        code: "RCD",
+        label: "Cot drept",
+        unit: "buc",
+    },
+    "offset-piece": {
+        type: "offset-piece",
+        code: "RO",
+        label: "Piesă de deviație (Etaj)",
+        unit: "buc",
+    },
+    "yaka": {
+        type: "yaka",
+        code: "YAKA",
+        label: "YAKA",
+        unit: "buc",
+    },
+    "concentric-transition": {
+        type: "concentric-transition",
+        code: "RSC",
+        label: "Schimbare de secțiune concentrică",
+        unit: "buc",
+    },
+    "turning-vane-elbow": {
+        type: "turning-vane-elbow",
+        code: "RCDJ",
+        label: "Cot cu dirijori",
+        unit: "buc",
+    },
+    "end-cap": {
+        type: "end-cap",
+        code: "RCA",
+        label: "Capac",
+        unit: "buc",
+    },
+    "catalog-ductwork-piece": {
+        type: "catalog-ductwork-piece",
+        code: "CAT",
+        label: "Piesă de tubulatură din catalog",
+        unit: "buc",
+    },
+    "plenum": {
+        type: "plenum",
+        code: "PL",
+        label: "Plenum",
+        unit: "buc",
+    },
+};
+//# sourceMappingURL=duct-piece-catalog.js.map

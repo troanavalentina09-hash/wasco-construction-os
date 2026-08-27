@@ -1,0 +1,1 @@
+{"version":3,"file":"network-node.d.ts","sourceRoot":"","sources":["../../src/graph/network-node.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,QAAQ,EACT,MAAM,wBAAwB,CAAC;AAEhC,MAAM,WAAW,WAAW;IAC1B,EAAE,EAAE,MAAM,CAAC;IAEX,QAAQ,EAAE,QAAQ,CAAC;IAEnB,SAAS,EAAE,MAAM,EAAE,CAAC;CACrB"}

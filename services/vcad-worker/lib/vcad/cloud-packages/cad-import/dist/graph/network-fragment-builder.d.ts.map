@@ -1,0 +1,1 @@
+{"version":3,"file":"network-fragment-builder.d.ts","sourceRoot":"","sources":["../../src/graph/network-fragment-builder.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,YAAY,EACb,MAAM,oBAAoB,CAAC;AAE5B,OAAO,KAAK,EACV,eAAe,EAChB,MAAM,uBAAuB,CAAC;AAO/B,qBAAa,sBAAsB;IACjC,KAAK,CACH,KAAK,EAAE,YAAY,GAClB,eAAe,EAAE;IAkLpB,OAAO,CAAC,QAAQ;CAgGjB"}

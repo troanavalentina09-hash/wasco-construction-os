@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+export async function POST(request:Request){try{const body=await request.json();const s=await createClient();const{data}=await s.auth.getUser();if(!data.user)return NextResponse.json({ok:false},{status:401});const{error}=await s.rpc("record_app_event",{p_level:String(body.level??"error").slice(0,20),p_event_type:String(body.eventType??"client_error").slice(0,120),p_message:String(body.message??"").slice(0,2000),p_route:String(body.route??"").slice(0,500),p_metadata:body.metadata&&typeof body.metadata==="object"?body.metadata:{}});return error?NextResponse.json({ok:false},{status:400}):NextResponse.json({ok:true})}catch{return NextResponse.json({ok:false},{status:400})}}

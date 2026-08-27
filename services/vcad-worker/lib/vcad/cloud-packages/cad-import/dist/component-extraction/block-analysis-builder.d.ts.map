@@ -1,0 +1,1 @@
+{"version":3,"file":"block-analysis-builder.d.ts","sourceRoot":"","sources":["../../src/component-extraction/block-analysis-builder.ts"],"names":[],"mappings":"AAMA,OAAO,KAAK,EACV,aAAa,EACd,MAAM,qBAAqB,CAAC;AAE7B,OAAO,KAAK,EACV,UAAU,EACX,MAAM,kBAAkB,CAAC;AAU1B,qBAAa,oBAAoB;IAC/B,KAAK,CACH,KAAK,EAAE,UAAU,GAChB,aAAa;IA6JhB,SAAS,CACP,MAAM,EAAE,UAAU,EAAE,GACnB,aAAa,EAAE;CAQnB"}

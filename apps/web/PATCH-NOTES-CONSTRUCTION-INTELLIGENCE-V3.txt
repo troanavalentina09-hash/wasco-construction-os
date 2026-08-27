@@ -1,0 +1,31 @@
+WASCO ERP — CONSTRUCTION INTELLIGENCE V3
+========================================
+
+ADĂUGAT
+- Compliance Library starter pack România + installer + provenance/verification_required
+- document integrity metadata + SHA-256 + malware/quarantine pipeline
+- persistent OCR/document indexing + full-text search UI/API
+- drawn signatures + exact document hash + provider-neutral QES/eIDAS adapter/webhook
+- real PDF/image preview, local DXF SVG viewer, semantic IFC viewer/inventory
+- DXF geometric revision diff + IFC semantic diff + AI-assisted PDF/image diff
+- IFC GlobalId <-> WASCO asset linkage
+- BCF topic/comment import/export (BCFZIP)
+- proactive technical alerts + Vercel Cron + push/email adapters
+- Project Mailbox routing, classification, attachment hashing/scanning/evidence
+- technical DOCX generator with system templates
+- SSO/SAML login through Supabase Auth + PKCE callback + company settings
+- backup/restore drill/production-readiness scripts
+
+WASCO AI AGENT V3
+- persistent conversations/messages + reloadable conversation history/project memory/tool runs/action proposals
+- project-scoped controlled tools: health, evidence, docs, findings, revisions, materials, schedule, cash, compliance, alerts, memory
+- citations/provenance in UI
+- deterministic fallback when OpenAI is unavailable
+- OpenAI Responses integration when OPENAI_API_KEY exists
+- write actions are confirmation-gated: task, risk, NCR, RFI, change, numbered technical DOCX draft, memory
+- native WASCO permissions rechecked at execution
+
+NU ESTE INCLUS ÎN V3
+- embedding/integration/development V-CAD. Existing V2 connector is left dormant/backward-compatible only.
+- provider credentials for SSO, Gmail/Outlook, antivirus or QES. Those belong to the customer's external accounts.
+- a full desktop-class IFC 3D authoring engine. V3 provides semantic IFC viewing/inventory/GlobalId linkage plus BCF.

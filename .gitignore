@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.next/
+.expo/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+!services/vcad-worker/lib/vcad/cloud-packages/cad-import/dist/
+!services/vcad-worker/lib/vcad/cloud-packages/cad-import/dist/**

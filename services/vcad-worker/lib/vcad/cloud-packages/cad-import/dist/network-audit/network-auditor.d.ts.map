@@ -1,0 +1,1 @@
+{"version":3,"file":"network-auditor.d.ts","sourceRoot":"","sources":["../../src/network-audit/network-auditor.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,SAAS,EACV,MAAM,wBAAwB,CAAC;AAEhC,OAAO,KAAK,EACV,iBAAiB,EAClB,MAAM,yBAAyB,CAAC;AAEjC,qBAAa,cAAc;IACzB,OAAO,CACL,QAAQ,EAAE,SAAS,EAAE,GACpB,iBAAiB;CA8CrB"}

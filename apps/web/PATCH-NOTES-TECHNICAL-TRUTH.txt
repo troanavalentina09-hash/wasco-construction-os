@@ -1,0 +1,17 @@
+WASCO TECHNICAL TRUTH / EVIDENCE / COMPLIANCE PATCH
+
+Funcțiile Technical Truth, Evidence, Compliance, Traceability și Handover sunt integrate nativ în WASCO; nu există o aplicație separată.
+
+INSTALARE DB:
+1. Păstrează migrațiile Commercial v1 existente 01 -> 05.
+2. Rulează apoi supabase/commercial-v1-parts/06-technical-truth-evidence.sql.
+3. Configurează opțional OPENAI_API_KEY pentru analiza asistată a documentelor/fotografiilor.
+4. Configurează secretele VCAD_INTEGRATION_SECRET, WASCO_INBOUND_EMAIL_SECRET și WASCO_EVENT_BUS_SECRET numai dacă folosești integrările.
+
+PAGINI NOI:
+/evidenta-tehnica
+/trasabilitate
+/receptie
+/trasabilitate/[asset-id] — Asset Digital Passport
+
+Vezi TECHNICAL-TRUTH-INTEGRATION.md și TEST_REPORT-TECHNICAL-TRUTH.md pentru detalii.

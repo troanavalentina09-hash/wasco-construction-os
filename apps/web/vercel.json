@@ -1,0 +1,9 @@
+{
+  "crons": [
+    {
+      "path": "/api/technical/alerts/run",
+      "schedule": "0 5 * * *"
+    }
+  ],
+  "installCommand": "pnpm install --no-frozen-lockfile"
+}

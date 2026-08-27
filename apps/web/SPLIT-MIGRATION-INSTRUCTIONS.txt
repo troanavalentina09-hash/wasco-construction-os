@@ -1,0 +1,29 @@
+WASCO ERP — migrare catalog complet de taskuri (varianta impartita)
+
+Motiv: Supabase SQL Editor refuza interogarea unica de ~1.3 MB.
+
+Ruleaza fisierele SQL din folderul:
+  supabase\comprehensive-task-catalog-parts
+
+IN ORDINE, unul cate unul, de la 01 la ultimul.
+Pentru fiecare:
+  1. deschide fisierul
+  2. Ctrl+A, Ctrl+C
+  3. Supabase > SQL Editor > New query
+  4. Ctrl+V > Run
+  5. asteapta Success inainte de urmatorul
+
+Toate fisierele sunt idempotente / safe to re-run.
+Daca un batch da eroare, opreste-te la acel batch si trimite eroarea.
+Nu rula fisierul mare comprehensive-task-catalog.sql.
+
+  01-foundation.sql
+  02-templates-01.sql
+  03-templates-02.sql
+  04-templates-03.sql
+  05-templates-04.sql
+  06-templates-05.sql
+  07-templates-06.sql
+  08-templates-07.sql
+  09-templates-08.sql
+  10-finalize.sql

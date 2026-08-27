@@ -1,0 +1,1 @@
+{"version":3,"file":"system-registry.d.ts","sourceRoot":"","sources":["../../src/system-builder/system-registry.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,SAAS,EACV,MAAM,iBAAiB,CAAC;AAEzB,qBAAa,cAAc;IACzB,OAAO,CAAC,QAAQ,CAAC,OAAO,CACnB;IAEL,GAAG,CACD,MAAM,EAAE,SAAS,GAChB,IAAI;IAMP,GAAG,IAAI,SAAS,EAAE;CAGnB"}

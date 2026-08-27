@@ -1,0 +1,37 @@
+WASCO ERP Construction OS V3.2.8 — V-CAD Interactive Plan Review
+Data: 2026-08-23
+
+Scop
+- repară verificarea vizuală a rezultatelor V-CAD Cloud direct pe plan;
+- păstrează workerul extern Railway / LibreDWG nativ separat de interfața WASCO.
+
+Implementat
+- preview-ul SVG nu mai este tratat ca o simplă imagine <img>;
+- SVG-ul este încărcat ca plan vectorial interactiv;
+- zoom cu rotița mouse-ului și butoane + / -;
+- pan cu click + drag;
+- buton „Încadrează planul”;
+- buton „Centrează pe element”;
+- toate elementele cad_review_items cu coordonate X/Y sunt desenate ca marcaje pe plan;
+- culori: pending=portocaliu, approved=verde, rejected=roșu, modified=albastru;
+- elementul selectat are halo galben și este centrat automat;
+- click pe marcaj selectează review-ul;
+- fiecare card din „Verificare umană” are „Vezi pe plan”;
+- navigare Anterior / Următor direct din viewer;
+- decizia Acceptă / Respinge poate fi dată și din zona elementului selectat;
+- URL-ul semnat al preview-ului este păstrat între actualizările review/BOM pentru a evita reîncărcarea inutilă a SVG-ului mare.
+
+Fișiere modificate/adăugate
+- components/vcad/vcad-cloud-workspace.tsx
+- components/vcad/vcad-interactive-plan.tsx (nou)
+
+Validare în mediul de lucru
+- TypeScript transpile/syntax: PASS pentru ambele componente;
+- typecheck izolat cu DOM + contractele componentelor: PASS.
+- build complet Next.js nu a putut fi executat în sandbox deoarece mediul nu poate descărca pnpm/dependențele din registry.npmjs.org. Proiectul nu include node_modules în arhiva sursă.
+
+Nu necesită
+- modificări SQL;
+- reîncărcarea DWG-ului;
+- modificări la Railway Worker V2.1;
+- AutoCAD.

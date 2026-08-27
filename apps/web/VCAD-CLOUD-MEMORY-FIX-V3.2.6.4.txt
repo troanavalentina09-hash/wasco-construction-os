@@ -1,0 +1,9 @@
+WASCO V3.2.6.4 - V-CAD Cloud memory fix
+
+- LibreDWG WASM runtime is no longer cached between jobs.
+- Native Dwg_Data is freed immediately after JS database conversion.
+- Removed normalized JSON stringify/parse round-trip before V-CAD analysis.
+- Large drawings (>8 MB source by default) skip normalized.vcad.json persistence to avoid a large serialization peak.
+- Analysis and preview artifacts are serialized/uploaded sequentially.
+- Runtime stages are written to cad_analysis_jobs.options.runtimeStage for diagnostics.
+- Stale jobs at max attempts now fail visibly instead of looping forever.

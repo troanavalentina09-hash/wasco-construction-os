@@ -1,0 +1,1 @@
+{"version":3,"file":"port.d.ts","sourceRoot":"","sources":["../../src/component-extraction/port.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,QAAQ,EACT,MAAM,wBAAwB,CAAC;AAEhC,MAAM,MAAM,aAAa,GACrB,IAAI,GACJ,KAAK,GACL,eAAe,CAAC;AAEpB,MAAM,WAAW,IAAI;IACnB,EAAE,EAAE,MAAM,CAAC;IAEX,WAAW,EAAE,MAAM,CAAC;IAEpB,QAAQ,EAAE,QAAQ,CAAC;IAEnB,SAAS,EAAE,aAAa,CAAC;CAC1B"}

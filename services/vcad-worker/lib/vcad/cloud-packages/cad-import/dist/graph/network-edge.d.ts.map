@@ -1,0 +1,1 @@
+{"version":3,"file":"network-edge.d.ts","sourceRoot":"","sources":["../../src/graph/network-edge.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,WAAW;IAC1B,EAAE,EAAE,MAAM,CAAC;IAEX,UAAU,EAAE,MAAM,CAAC;IAEnB,QAAQ,EAAE,MAAM,CAAC;IAEjB,SAAS,EAAE,MAAM,EAAE,CAAC;IAEpB,MAAM,EAAE,MAAM,CAAC;CAChB"}

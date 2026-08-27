@@ -1,0 +1,1 @@
+{"version":3,"file":"candidate-selector.d.ts","sourceRoot":"","sources":["../src/candidate-selector.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,wBAAwB,CAAC;AAExD,MAAM,WAAW,kBAAkB;IACjC,UAAU,EAAE,SAAS,EAAE,CAAC;IACxB,QAAQ,EAAE,SAAS,EAAE,CAAC;CACvB;AAqCD,wBAAgB,mBAAmB,CACjC,QAAQ,EAAE,SAAS,EAAE,GACpB,kBAAkB,CAwBpB"}

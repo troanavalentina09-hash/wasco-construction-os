@@ -1,0 +1,20 @@
+{
+  "name": "@wasco/vcad-worker",
+  "version": "2.5.20",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node worker.mjs",
+    "check": "node --check worker.mjs && node --check lib/vcad/cloud-cad-parser.mjs && node --check lib/vcad/cloud-stream-separator.mjs && node --check lib/vcad/cloud-vendor/cad-native-importer.js && node tests/fix7-parser-contract.mjs && node tests/fix8-exact-vcad-contract.mjs && node tests/fix8-cloud-fixture-preservation.mjs && node tests/fix9-cloud-sanitary-route-recovery.mjs && node tests/fix10-unit-outlier-sanity.mjs && node tests/fix11-viewer-storage-artifact.mjs && node tests/fix12-unit-fragment-rescue.mjs && node tests/fix13-pipe-vs-block-geometry.mjs && node tests/fix14-hvac-neutral-layer-geometry.mjs && node tests/fix15-leader-authoritative-selection.mjs && node tests/fix16-reduction-topology-consensus.mjs && node tests/fix17-single-plan-full-object-selection.mjs && node tests/fix18-under-beam-assembly-boundary.mjs && node tests/fix19-semantic-id-port-boundaries.mjs && node tests/fix20-tee-local-boundary-dedup.mjs && node tests/fix21-ground-truth-fitting-recovery.mjs && node tests/fix22-full-plan-fitting-reconciliation.mjs && node tests/fix23-shape-topology-dedup-regression.mjs && node tests/fix24-real-plan-analysis-rules.mjs && node tests/fix25-cad-viewer-artifact-contract.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.111.0",
+    "adm-zip": "0.5.16",
+    "@v-cad/construction-model": "file:lib/vcad/cloud-packages/construction-model",
+    "@v-cad/geometry-engine": "file:lib/vcad/cloud-packages/geometry-engine",
+    "@wasco/vcad-learning": "file:../../packages/vcad-learning"
+  },
+  "engines": {
+    "node": ">=22 <25"
+  }
+}

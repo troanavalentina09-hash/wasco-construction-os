@@ -1,0 +1,20 @@
+WASCO MOBILE PATCH
+==================
+
+1. Oprește WASCO (Ctrl+C).
+2. Copiază conținutul folderului WASCO-ERP din patch peste C:\Users\HP\Desktop\WASCO-ERP și alege Replace.
+3. NU șterge și NU înlocui .env.local.
+4. În Supabase SQL Editor rulează DOAR: supabase/mobile-field-ops.sql
+5. În PowerShell, în C:\Users\HP\Desktop\WASCO-ERP:
+   pnpm check
+   pnpm build
+6. Pornește Web:
+   .\START-WASCO.ps1
+7. Pentru aplicația nativă:
+   .\SETUP-MOBILE-WINDOWS.ps1
+   .\START-MOBILE.ps1
+8. Pentru APK Android prin EAS:
+   .\BUILD-MOBILE-ANDROID.ps1
+
+Modul web pentru teren: /mobil
+Aplicația nativă folosește același Supabase și același login WASCO.

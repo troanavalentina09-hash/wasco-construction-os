@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "WASCO",
+    "slug": "wasco-mobile",
+    "version": "1.1.0",
+    "orientation": "default",
+    "scheme": "wasco",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07111f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ro.wasco.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "WASCO folosește locația pentru pontaj și fotografii de șantier."
+      },
+      "buildNumber": "2"
+    },
+    "android": {
+      "package": "ro.wasco.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#07111f"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "versionCode": 2
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permite WASCO să folosească camera pentru fotografii de șantier și scanare QR.",
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permite WASCO să salveze locația pentru pontaj și fotografii de șantier."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#22d3ee"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

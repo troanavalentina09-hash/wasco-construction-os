@@ -1,0 +1,1 @@
+{"version":3,"file":"component-network-contact.d.ts","sourceRoot":"","sources":["../../src/component-attachment/component-network-contact.ts"],"names":[],"mappings":"AAAA,MAAM,MAAM,oBAAoB,GAC5B,QAAQ,CAAC;AAGb,MAAM,WAAW,uBAAuB;IACtC,WAAW,EAAE,MAAM,CAAC;IAEpB,IAAI,EACF,oBAAoB,CAAC;IAEvB,KAAK,EAAE,MAAM,CAAC;IAEd,WAAW,EAAE,MAAM,EAAE,CAAC;CACvB"}

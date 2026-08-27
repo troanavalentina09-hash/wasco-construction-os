@@ -1,0 +1,25 @@
+WASCO ERP — COMPREHENSIVE TASK CATALOG PATCH
+Catalog: 2026.08.16-comprehensive
+
+CE FACE PATCH-UL
+- extinde proiectele la 17 specialități;
+- încarcă 2.654 template-uri de taskuri;
+- generează taskurile pentru toate pachetele identificate ale specialităților selectate;
+- adaugă pachet de lucrări, core/conditional, aplicabilitate, sursă și predecessor;
+- adaugă statusul „Nu se aplică”;
+- adaugă filtre + paginare în Planificare;
+- adaugă acțiunea de marcare/reactivare a unui pachet întreg;
+- păstrează taskurile manuale și istoricul taskurilor deja începute/alocate.
+
+INSTALARE PESTE WASCO EXISTENT
+1. Oprește aplicația cu Ctrl+C.
+2. Copiază conținutul folderului WASCO-ERP din patch peste C:\Users\HP\Desktop\WASCO-ERP și alege Replace.
+3. NU rula setup.sql din nou.
+4. În Supabase SQL Editor rulează DOAR:
+   supabase/comprehensive-task-catalog.sql
+5. În PowerShell, din C:\Users\HP\Desktop\WASCO-ERP, rulează:
+   pnpm check
+   pnpm build
+   .\START-WASCO.ps1
+
+Migrarea SQL regenerează automat și proiectele existente.

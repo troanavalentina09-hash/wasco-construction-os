@@ -1,0 +1,4 @@
+WASCO V3.2.6.3 - V-CAD Cloud runtime fix
+- Fixes Vercel/Turbopack require.resolve() module-id issue (numeric path such as 37269).
+- LibreDWG WASM directory is resolved from process.cwd()/node_modules.
+- No AutoCAD dependency.

@@ -1,0 +1,1 @@
+{"version":3,"file":"normalized-segment.d.ts","sourceRoot":"","sources":["../../src/graph/normalized-segment.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,QAAQ,EACT,MAAM,wBAAwB,CAAC;AAGhC,MAAM,WAAW,iBAAiB;IAChC,EAAE,EAAE,MAAM,CAAC;IAEX,QAAQ,EAAE,MAAM,CAAC;IAEjB,KAAK,EAAE,QAAQ,CAAC;IAEhB,GAAG,EAAE,QAAQ,CAAC;CACf"}

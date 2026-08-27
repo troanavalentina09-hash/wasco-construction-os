@@ -1,0 +1,166 @@
+WASCO ERP — CONSTRUCTION OS / CONSTRUCTION INTELLIGENCE V3
+19.08.2026
+
+SCOPUL ACESTEI VERSIUNI
+======================
+V3 păstrează WASCO ca aplicație unică și adaugă straturile de document intelligence,
+compliance, semnare, drawing/BIM, alerte proactive, Project Mailbox și WASCO AI Agent.
+V-CAD NU este integrat/embedded în V3. Conectorul V2 existent este păstrat doar pentru
+compatibilitate și rămâne inactiv dacă VCAD_INTEGRATION_SECRET este gol.
+
+ÎNAINTE DE UPDATE
+=================
+1. Fă backup la baza Supabase și la storage.
+2. Păstrează în siguranță fișierul tău .env.local; el NU este inclus în ZIP.
+3. Rulează mai întâi versiunea curentă și notează eventualele erori existente.
+4. Nu aplica migrarea direct pe producție fără backup și fără o fereastră de rollback.
+
+UPDATE DIN WASCO V2
+===================
+Dacă 01–06 sunt deja aplicate, aplică DOAR:
+  supabase/commercial-v1-parts/07-construction-intelligence-v3.sql
+
+Copia echivalentă pentru fluxul standard Supabase este:
+  supabase/migrations/20260819_construction_intelligence_v3.sql
+
+Cele două fișiere sunt menținute identice și sunt verificate de smoke-test.
+
+SETARE LOCALĂ / BUILD
+=====================
+PowerShell, din folderul WASCO-ERP:
+
+  corepack enable
+  pnpm install --frozen-lockfile
+  pnpm check
+  pnpm build
+  pnpm start
+
+În mediul în care a fost pregătit pachetul, registry.npmjs.org nu a fost accesibil
+(EAI_AGAIN), de aceea production build-ul Next.js NU este declarat ca executat aici.
+Testele care nu necesită node_modules au fost rulate și sunt documentate în TEST_REPORT-V3.md.
+
+VARIABILE NOI / IMPORTANTE
+==========================
+OPENAI_API_KEY=                 opțional; activează analiza generativă/OCR pentru formate complexe
+OPENAI_MODEL=gpt-5.6           model implicit; poate fi suprascris
+CRON_SECRET=                   obligatoriu pentru cron-ul de alerte în producție
+WASCO_MALWARE_SCAN_URL=        opțional; adaptor scanner extern
+WASCO_MALWARE_SCAN_SECRET=
+WASCO_INBOUND_EMAIL_SECRET=    webhook Project Mailbox
+WASCO_ESIGN_PROVIDER_URL=      adaptor extern QES/eIDAS
+WASCO_ESIGN_PROVIDER_KEY=
+WASCO_ESIGN_WEBHOOK_SECRET=
+WASCO_NOTIFICATION_EMAIL_URL=  adaptor pentru expedierea alertelor prin email
+WASCO_NOTIFICATION_EMAIL_SECRET=
+WASCO_RESTORE_TEST_DATABASE_URL= numai pentru restore drill, NICIODATĂ producția
+
+Nu salva secrete în Git și nu le prefixa cu NEXT_PUBLIC_.
+
+ALERTE PROACTIVE
+================
+vercel.json configurează:
+  /api/technical/alerts/run   zilnic la 05:00 UTC
+
+Pe Vercel setează CRON_SECRET. Endpoint-ul verifică Authorization: Bearer <CRON_SECRET>.
+Alertele acoperă before-close, evidence due/overdue, handover, constatări, revizii
+neverificate și documente aflate în carantină. Push/email sunt idempotente.
+
+SSO / SAML
+==========
+Login-ul SSO este implementat prin Supabase Auth SAML/SSO + callback PKCE.
+Trebuie configurat efectiv providerul organizației în Supabase (de ex. Entra/Okta),
+apoi se configurează domeniul companiei din Setări WASCO. Codul nu poate inventa
+metadata/credentialele IdP-ului.
+
+SEMNĂTURI
+=========
+- semnătura desenată internă: funcțională, salvează hash document, utilizator, rol și timestamp;
+- QES/eIDAS: provider-neutral adapter; necesită un trust-service provider real și credentiale.
+Semnătura desenată internă NU este prezentată ca semnătură electronică calificată.
+
+PROJECT MAILBOX
+===============
+Configurează un rând în Project Mailbox și expune providerului tău webhook-ul:
+  POST /api/integrations/inbound-email
+  Authorization: Bearer <WASCO_INBOUND_EMAIL_SECRET>
+
+Webhook-ul identifică proiectul prin alias/adresă, clasifică mesajul, creează
+corespondență/evidence, salvează atașamentele cu SHA-256 și aplică heuristic/external
+malware scan. Integrarea OAuth live cu Gmail/Outlook necesită credentialele providerului;
+contractul webhook este independent de provider.
+
+DOCUMENT INTELLIGENCE
+=====================
+Documentele pot fi indexate persistent în document_text_chunks cu provenance
+(document/revizie/pagină/secțiune/hash/metodă). Pentru text/DXF/IFC se folosesc parsere
+locale unde este posibil; PDF/Office/imagine pot folosi OpenAI dacă OPENAI_API_KEY există.
+Agentul caută în index și returnează sursele folosite.
+
+PLANURI / BIM / BCF
+===================
+- PDF/imagine: preview inline;
+- DXF: viewer SVG local;
+- IFC: semantic entity viewer/inventory + GlobalId + legare manuală la project_assets;
+- revision diff: DXF geometric local, IFC semantic local, PDF/imagine asistat AI;
+- BCF: import/export BCFZIP pentru topics/comments de bază.
+V3 nu pretinde un motor IFC 3D complet de tip authoring/BIM desktop.
+
+WASCO AI AGENT
+==============
+Agentul este project-aware și folosește instrumente controlate pentru:
+- project health/readiness;
+- evidence gaps/handover;
+- căutare în documente indexate;
+- technical findings;
+- revision changes;
+- material/lot traceability;
+- schedule risk;
+- cash/invoices;
+- compliance sources;
+- technical alerts;
+- project memory.
+
+Poate PROPUNE, dar nu execută automat:
+- Task;
+- Risk;
+- NCR;
+- RFI;
+- Change Order;
+- draft document tehnic DOCX;
+- memorie de proiect.
+
+Fiecare acțiune de scriere necesită Confirmă și execută, este permisă doar dacă
+utilizatorul are drepturi și lasă urme în ai_action_proposals / audit.
+
+COMPLIANCE LIBRARY
+==================
+Starter pack-ul românesc folosește numai referințe publice și rezumate operaționale.
+Regulile sunt marcate verification_required. WASCO NU înlocuiește verificarea proiectantului,
+verificatorului, RTE, dirigintelui, specialistului PSI sau consultanței juridice.
+Vezi COMPLIANCE-SOURCES-V3.md.
+
+BACKUP / RESTORE
+================
+Backup logic PostgreSQL:
+  $env:DATABASE_URL="..."
+  .\BACKUP-SUPABASE.ps1
+
+Restore drill exclusiv pe bază de TEST:
+  $env:WASCO_RESTORE_TEST_DATABASE_URL="..."
+  .\RESTORE-DRILL.ps1 -BackupFile .\backups\wasco-YYYYMMDD-HHMMSS.sql
+
+PRODUCTION GATE
+===============
+După ce ai acces la npm registry și Supabase staging:
+  .\PRODUCTION-READINESS.ps1
+
+Apoi verifică manual:
+- login/password + SSO dacă este activat;
+- upload/index/search document;
+- plan viewer + DXF/IFC;
+- AI agent + confirmarea unei acțiuni;
+- Project Mailbox webhook;
+- semnare internă + provider QES dacă este configurat;
+- cron alert;
+- backup + restore drill;
+- Handover ZIP.

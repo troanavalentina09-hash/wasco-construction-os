@@ -1,0 +1,1 @@
+{"version":3,"file":"node-registry.d.ts","sourceRoot":"","sources":["../../src/graph/node-registry.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,WAAW,EACZ,MAAM,mBAAmB,CAAC;AAE3B,qBAAa,YAAY;IACvB,OAAO,CAAC,QAAQ,CAAC,KAAK,CAIhB;IAEN,GAAG,CACD,IAAI,EAAE,WAAW,GAChB,IAAI;IASP,GAAG,CACD,EAAE,EAAE,MAAM,GACT,WAAW,GAAG,SAAS;IAQ1B,GAAG,IAAI,WAAW,EAAE;IAQpB,IAAI,IAAI,MAAM;CAKf"}

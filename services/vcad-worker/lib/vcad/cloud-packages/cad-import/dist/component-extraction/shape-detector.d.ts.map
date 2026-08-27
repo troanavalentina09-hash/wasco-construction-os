@@ -1,0 +1,1 @@
+{"version":3,"file":"shape-detector.d.ts","sourceRoot":"","sources":["../../src/component-extraction/shape-detector.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,SAAS,EACV,MAAM,wBAAwB,CAAC;AAEhC,OAAO,KAAK,EACV,cAAc,EACf,MAAM,YAAY,CAAC;AAEpB,qBAAa,aAAa;IACxB,MAAM,CACJ,QAAQ,EAAE,SAAS,EAAE,GACpB,cAAc;IAgEjB,OAAO,CAAC,mBAAmB;CAuB5B"}

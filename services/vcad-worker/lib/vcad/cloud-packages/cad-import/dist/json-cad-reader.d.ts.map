@@ -1,0 +1,1 @@
+{"version":3,"file":"json-cad-reader.d.ts","sourceRoot":"","sources":["../src/json-cad-reader.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EACV,cAAc,EAIf,MAAM,iBAAiB,CAAC;AAsLzB,qBAAa,aAAa;IAClB,IAAI,CAAC,IAAI,EAAE,MAAM,GAAG,OAAO,CAAC,cAAc,CAAC;IAQjD,KAAK,CAAC,IAAI,EAAE,MAAM,GAAG,cAAc;CA2IpC"}

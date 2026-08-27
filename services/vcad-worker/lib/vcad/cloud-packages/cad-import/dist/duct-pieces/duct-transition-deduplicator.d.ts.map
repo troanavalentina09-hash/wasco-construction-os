@@ -1,0 +1,1 @@
+{"version":3,"file":"duct-transition-deduplicator.d.ts","sourceRoot":"","sources":["../../src/duct-pieces/duct-transition-deduplicator.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,SAAS,EACV,MAAM,iBAAiB,CAAC;AAQzB,qBAAa,0BAA0B;IACrC,WAAW,CACT,MAAM,EAAE,SAAS,EAAE,GAClB,SAAS,EAAE;IAiJd,OAAO,CAAC,QAAQ;IA+ChB,OAAO,CAAC,eAAe;CAyDxB"}

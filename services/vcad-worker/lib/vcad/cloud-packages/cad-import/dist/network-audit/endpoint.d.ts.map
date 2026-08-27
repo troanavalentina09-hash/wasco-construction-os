@@ -1,0 +1,1 @@
+{"version":3,"file":"endpoint.d.ts","sourceRoot":"","sources":["../../src/network-audit/endpoint.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,QAAQ,EACT,MAAM,wBAAwB,CAAC;AAEhC,MAAM,WAAW,QAAQ;IACvB,QAAQ,EAAE,MAAM,CAAC;IAEjB,QAAQ,EAAE,QAAQ,CAAC;CACpB"}

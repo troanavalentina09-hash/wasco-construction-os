@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { Download } from "lucide-react";
+import CsvImporter from "@/components/import-export/csv-importer";
+import PageHeader from "@/components/shared/page-header";
+
+export default function ImportExportPage(){return <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8"><PageHeader eyebrow="Data portability" title="Import & Export" description="Import CSV controlat pentru date operaționale și export complet al datelor companiei."/><CsvImporter/><section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="text-lg font-black">Export complet</h2><p className="mt-1 text-sm text-slate-500">Descarcă un snapshot JSON cu datele companiei și profilul utilizatorului. Tabelele operaționale au și buton CSV în workspace-urile WASCO.</p><Link href="/api/privacy/export" className="mt-4 inline-flex h-11 items-center rounded-xl bg-cyan-600 px-4 text-sm font-black text-white"><Download className="mr-2" size={17}/>Descarcă exportul companiei</Link></section><p className="text-xs text-slate-500">Pentru Excel: exportă/salvează foaia ca CSV UTF-8 înainte de import. Import MS Project/Primavera este rezervat unei integrări dedicate, deoarece maparea calendarelor și dependențelor necesită validare de proiect.</p></main>}

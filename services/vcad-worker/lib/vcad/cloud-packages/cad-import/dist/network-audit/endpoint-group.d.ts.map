@@ -1,0 +1,1 @@
+{"version":3,"file":"endpoint-group.d.ts","sourceRoot":"","sources":["../../src/network-audit/endpoint-group.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,QAAQ,EACT,MAAM,eAAe,CAAC;AAEvB,MAAM,WAAW,aAAa;IAC5B,EAAE,EAAE,MAAM,CAAC;IAEX,OAAO,EAAE,MAAM,CAAC;IAEhB,OAAO,EAAE,MAAM,CAAC;IAEhB,SAAS,EAAE,QAAQ,EAAE,CAAC;CACvB"}

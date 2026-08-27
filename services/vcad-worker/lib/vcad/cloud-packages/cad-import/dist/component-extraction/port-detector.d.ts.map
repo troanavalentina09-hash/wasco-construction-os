@@ -1,0 +1,1 @@
+{"version":3,"file":"port-detector.d.ts","sourceRoot":"","sources":["../../src/component-extraction/port-detector.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,YAAY,EACb,MAAM,oBAAoB,CAAC;AAE5B,OAAO,KAAK,EACV,IAAI,EACL,MAAM,WAAW,CAAC;AAEnB,qBAAa,YAAY;IAEvB,MAAM,CACJ,SAAS,EAAE,YAAY,GACtB,IAAI,EAAE;IAiBT,OAAO,CAAC,cAAc;CAQvB"}

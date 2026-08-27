@@ -1,0 +1,1 @@
+{"version":3,"file":"component-attachment-builder.js","sourceRoot":"","sources":["../../src/component-attachment/component-attachment-builder.ts"],"names":[],"mappings":"AAIA,MAAM,OAAO,0BAA0B;IACrC,KAAK,CACH,WAAmB,EACnB,MAAc,EACd,QAAgB;QAEhB,OAAO;YACL,WAAW;YACX,MAAM;YACN,QAAQ;YACR,UAAU,EAAE,CAAC;SACd,CAAC;IACJ,CAAC;CACF"}

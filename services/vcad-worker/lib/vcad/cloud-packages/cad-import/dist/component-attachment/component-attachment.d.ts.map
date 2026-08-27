@@ -1,0 +1,1 @@
+{"version":3,"file":"component-attachment.d.ts","sourceRoot":"","sources":["../../src/component-attachment/component-attachment.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,mBAAmB;IAClC,WAAW,EAAE,MAAM,CAAC;IAEpB,MAAM,EAAE,MAAM,CAAC;IAEf,QAAQ,EAAE,MAAM,CAAC;IAEjB,UAAU,EAAE,MAAM,CAAC;CACpB"}

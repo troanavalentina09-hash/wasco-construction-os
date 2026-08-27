@@ -1,0 +1,42 @@
+WASCO ERP — TECHNICAL TRUTH / EVIDENCE / COMPLIANCE
+19.08.2026
+
+ACEASTA ESTE O SINGURA APLICATIE: WASCO.
+Nu exista un al doilea produs de instalat sau administrat.
+
+DACA ACTUALIZEZI WASCO COMMERCIAL V1 PE CARE IL AI DEJA:
+1. Fa backup la Supabase.
+2. Inlocuieste folderul proiectului cu continutul WASCO-ERP din arhiva (pastreaza .env.local).
+3. Ruleaza in Supabase SQL Editor DOAR noua migrare, dupa Parts 01-05 deja aplicate:
+   supabase\commercial-v1-parts\06-technical-truth-evidence.sql
+4. In PowerShell:
+   cd C:\Users\HP\Desktop\WASCO-ERP
+   pnpm install --frozen-lockfile
+   pnpm check
+   pnpm build
+5. Pornire locala:
+   pnpm dev
+
+PAGINI NOI:
+/evidenta-tehnica
+/trasabilitate
+/receptie
+/trasabilitate/[asset-id]
+
+OPTIONAL AI:
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-5.6
+Fara cheia AI, fluxurile manuale si extractia locala din text raman functionale.
+
+OPTIONAL INTEGRARI:
+VCAD_INTEGRATION_SECRET=
+WASCO_INBOUND_EMAIL_SECRET=
+WASCO_EVENT_BUS_SECRET=
+
+V-CAD ramane motorul CAD separat. WASCO include conectorul de ingestie si foloseste rezultatele lui in Technical Truth Graph.
+
+DOCUMENTATIE:
+TECHNICAL-TRUTH-INTEGRATION.md
+COMMERCIAL_V1_DEPLOY.md
+TEST_REPORT-TECHNICAL-TRUTH.md
+PATCH-NOTES-TECHNICAL-TRUTH.txt

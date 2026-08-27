@@ -1,0 +1,1 @@
+{"version":3,"file":"edge-registry.d.ts","sourceRoot":"","sources":["../../src/graph/edge-registry.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,WAAW,EACZ,MAAM,mBAAmB,CAAC;AAE3B,qBAAa,YAAY;IACvB,OAAO,CAAC,QAAQ,CAAC,KAAK,CAIhB;IAEN,GAAG,CACD,IAAI,EAAE,WAAW,GAChB,IAAI;IAOP,GAAG,IAAI,WAAW,EAAE;IAMpB,IAAI,IAAI,MAAM;CAGf"}

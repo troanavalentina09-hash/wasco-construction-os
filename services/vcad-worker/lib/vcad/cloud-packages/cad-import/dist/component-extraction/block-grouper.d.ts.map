@@ -1,0 +1,1 @@
+{"version":3,"file":"block-grouper.d.ts","sourceRoot":"","sources":["../../src/component-extraction/block-grouper.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,SAAS,EACV,MAAM,wBAAwB,CAAC;AAEhC,OAAO,KAAK,EACV,UAAU,EACX,MAAM,kBAAkB,CAAC;AAE1B,qBAAa,YAAY;IACvB,KAAK,CACH,QAAQ,EAAE,SAAS,EAAE,GACpB,UAAU,EAAE;CAqDhB"}

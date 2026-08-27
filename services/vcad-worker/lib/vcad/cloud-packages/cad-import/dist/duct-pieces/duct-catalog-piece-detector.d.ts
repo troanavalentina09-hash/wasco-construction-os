@@ -1,0 +1,44 @@
+import type { CadEntity } from "@v-cad/geometry-engine";
+import type { DuctCenterlineSegment } from "../quantity-takeoff/duct-centerline-pairing-builder.js";
+import type { DuctCenterlineDimensionAssignment } from "./duct-dimension-associator.js";
+import { DuctCenterlinePieceDetector } from "./duct-centerline-piece-detector.js";
+import type { DuctPiece } from "./duct-piece.js";
+export declare class DuctCatalogPieceDetector {
+    private readonly centerlineDetector;
+    constructor(centerlineDetector?: DuctCenterlinePieceDetector);
+    detect(centerlines: DuctCenterlineSegment[], assignments: DuctCenterlineDimensionAssignment[], entities: CadEntity[], existingPieces?: DuctPiece[]): DuctPiece[];
+    normalizeBoundaryTransition(piece: DuctPiece): DuctPiece;
+    private fromCenterlineCandidate;
+    private detectGeometricEndCap;
+    private nearbyTerminalSemantic;
+    private buildTeeFallback;
+    private branchType;
+    private branchParameters;
+    private detectOffsets;
+    private detectExplicitCatalogSymbols;
+    private looksLikeDocumentText;
+    private layersCompatibleWithCenterline;
+    private normalizeLayer;
+    private catalogMatch;
+    private parseParameters;
+    private piece;
+    private sectionFor;
+    private bestAssignments;
+    private sourceEntityIds;
+    private duplicatesExisting;
+    private transitionType;
+    private elbowType;
+    private entityContainerKey;
+    private groupPosition;
+    private blockText;
+    private searchText;
+    private metadataString;
+    private nearestCenterline;
+    private distancePointToSegment;
+    private segmentAngle;
+    private parallelAngleDifference;
+    private unitDirection;
+    private distance;
+    private evidenceNumber;
+}
+//# sourceMappingURL=duct-catalog-piece-detector.d.ts.map

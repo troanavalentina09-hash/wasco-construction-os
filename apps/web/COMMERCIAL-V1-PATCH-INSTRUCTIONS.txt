@@ -1,0 +1,35 @@
+WASCO COMMERCIAL V1 — PATCH
+==========================
+
+1. Oprește WASCO (Ctrl+C).
+2. Fă backup la baza Supabase de producție.
+3. Copiază conținutul folderului WASCO-ERP din această arhivă peste:
+   C:\Users\HP\Desktop\WASCO-ERP
+   Alege Replace the files in the destination.
+
+Arhiva NU conține .env.local, .vercel, node_modules sau credentiale.
+
+4. Rulează migrațiile din:
+   supabase\commercial-v1-parts\
+
+   În Supabase SQL Editor, ca query-uri SEPARATE, în ordinea:
+   01-core-schema.sql
+   02-technical-risk-schedule.sql
+   03-workflows-audit.sql
+   04-saas-security.sql
+   05-rls-finalize.sql
+   06-technical-truth-evidence.sql
+
+   Nu rula setup.sql și nu rerula comprehensive-task-catalog.sql.
+
+5. În PowerShell:
+   cd C:\Users\HP\Desktop\WASCO-ERP
+   pnpm check
+   pnpm build
+
+6. Adaugă în Vercel variabilele server-side necesare (vezi COMMERCIAL_V1_DEPLOY.md). Pentru modulele noi sunt opționale `OPENAI_API_KEY` / `OPENAI_MODEL`, iar integrările folosesc `VCAD_INTEGRATION_SECRET`, `WASCO_INBOUND_EMAIL_SECRET` și `WASCO_EVENT_BUS_SECRET`. Apoi:
+   npx vercel@latest --prod
+
+7. Testează în staging/test mode înainte de activarea Stripe live și înainte de onboarding extern.
+
+Motorul geometric V-CAD rămâne separat; conectorul V-CAD -> WASCO este inclus în această versiune.

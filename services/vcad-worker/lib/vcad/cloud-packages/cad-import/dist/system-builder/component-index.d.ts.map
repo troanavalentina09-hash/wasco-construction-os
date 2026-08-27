@@ -1,0 +1,1 @@
+{"version":3,"file":"component-index.d.ts","sourceRoot":"","sources":["../../src/system-builder/component-index.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,YAAY,EACb,MAAM,0CAA0C,CAAC;AAElD,qBAAa,cAAc;IACzB,OAAO,CAAC,QAAQ,CAAC,GAAG,CAId;IAEN,GAAG,CACD,SAAS,EAAE,YAAY,GACtB,IAAI;IAOP,GAAG,CACD,EAAE,EAAE,MAAM,GACT,YAAY,GAAG,SAAS;CAK5B"}

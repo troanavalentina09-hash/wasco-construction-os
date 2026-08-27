@@ -1,0 +1,1 @@
+{"version":3,"file":"system-registry.js","sourceRoot":"","sources":["../../src/system-builder/system-registry.ts"],"names":[],"mappings":"AAIA,MAAM,OAAO,cAAc;IACR,OAAO,GACtB,EAAE,CAAC;IAEL,GAAG,CACD,MAAiB;QAEjB,IAAI,CAAC,OAAO,CAAC,IAAI,CACf,MAAM,CACP,CAAC;IACJ,CAAC;IAED,GAAG;QACD,OAAO,IAAI,CAAC,OAAO,CAAC;IACtB,CAAC;CACF"}
