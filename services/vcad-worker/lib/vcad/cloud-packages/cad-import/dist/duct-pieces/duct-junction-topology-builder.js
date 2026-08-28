@@ -44,6 +44,24 @@ const TEE_INTERIOR_END_MARGIN_MM = 75;
  */
 const MIN_TEE_MAIN_RUN_FACTOR = 1.6;
 const MIN_TEE_MAIN_LENGTH_MM = 300;
+/*
+ * FIX 3.6.21b - ramură "la fel de lată" ca axa principală.
+ *
+ * Guard-ul de mai sus elimina segmentele scurte de colț atunci când
+ * erau folosite ca AXĂ PRINCIPALĂ. Dar același segment de colț poate
+ * apărea și în rolul de RAMURĂ față de un canal lung real învecinat -
+ * geometric, un segment scurt, aproape perpendicular, cu lățime demult
+ * apropiată de lățimea canalului principal.
+ *
+ * O ramură reală de teu (priză, gură de aer, derivație) este mai
+ * îngustă decât canalul principal din care pleacă - nu identică.
+ * O ramură a cărei lățime este practic egală cu a canalului principal
+ * este aproape sigur alt artefact de colț/contur, nu o derivație reală.
+ * Fără acest filtru, planuri întregi de canale lungi generau teuri
+ * false suplimentare, de data asta din segmente de colț citite ca
+ * ramuri în loc de axe principale.
+ */
+const MAX_TEE_BRANCH_TO_MAIN_WIDTH_RATIO = 0.9;
 export class DuctJunctionTopologyBuilder {
     build(centerlines) {
         const bySystem = new Map();
@@ -189,6 +207,9 @@ export class DuctJunctionTopologyBuilder {
                 if (mainLengthMm < minMainLengthMm) {
                     continue;
                 }
+                if (endpoint.centerline.widthMm > main.widthMm * MAX_TEE_BRANCH_TO_MAIN_WIDTH_RATIO) {
+                    continue;
+                }
                 const projection = this.projectPointToSegment(endpoint.point, main.start, main.end);
                 if (!projection) {
                     continue;
@@ -314,6 +335,9 @@ export class DuctJunctionTopologyBuilder {
                 const mainLengthMm = this.distance(main.start, main.end);
                 const minMainLengthMm = Math.max(MIN_TEE_MAIN_LENGTH_MM, main.widthMm * MIN_TEE_MAIN_RUN_FACTOR);
                 if (mainLengthMm < minMainLengthMm) {
+                    continue;
+                }
+                if (branch.widthMm > main.widthMm * MAX_TEE_BRANCH_TO_MAIN_WIDTH_RATIO) {
                     continue;
                 }
                 const projection = this.projectPointToSegment(mid, main.start, main.end);
